@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Planetario [
+	<!-- Root -->
+	<!ELEMENT Planetario (Galaxias, Planetas, Lunas)>
+
+	<!-- Galaxias -->
+	<!ELEMENT Galaxias (Galaxia+)>
+	<!ELEMENT Galaxia EMPTY>
+	<!ATTLIST Galaxia
+		id ID #REQUIRED
+		nombre CDATA #REQUIRED
+		numero CDATA #REQUIRED
+	>
+
+	<!-- Planetas -->
+	<!ELEMENT Planetas (Planeta+)>
+	<!ELEMENT Planeta (elementos_principales, lunas_ref?)>
+	<!ATTLIST Planeta
+		id ID #REQUIRED
+		nombre CDATA #REQUIRED
+		galaxia_ref IDREF #REQUIRED
+		numero_de_planeta CDATA #REQUIRED
+		tiene_Atmosfera_respirable (si|no) #REQUIRED
+		tamano CDATA #REQUIRED
+		esta_Habitado (si|no) #REQUIRED
+	>
+
+	<!-- Componentes principales -->
+	<!ELEMENT elementos_principales (componente+)>
+	<!ELEMENT componente EMPTY>
+	<!ATTLIST componente
+		tipo (agua|gases|tierra|vegetacion|rocas) #REQUIRED
+		cantidad CDATA #IMPLIED
+	>
+
+	<!-- Referencias a lunas desde un planeta -->
+	<!ELEMENT lunas_ref (luna_ref*)>
+	<!ELEMENT luna_ref EMPTY>
+	<!ATTLIST luna_ref
+		ref IDREF #REQUIRED
+	>
+
+	<!-- Lunas (entidad independiente) -->
+	<!ELEMENT Lunas (Luna+)>
+	<!ELEMENT Luna EMPTY>
+	<!ATTLIST Luna
+		id ID #REQUIRED
+		numero_de_luna CDATA #REQUIRED
+		nombre CDATA #REQUIRED
+		planeta_al_que_pertenece IDREF #REQUIRED
+	>
+]>
+
+<Planetario>
+	<Galaxias>
+		<Galaxia id="g1" nombre="Vía Láctea" numero="1"/>
+		<Galaxia id="g2" nombre="Andrómeda" numero="2"/>
+		<Galaxia id="g3" nombre="NGC-1234" numero="3"/>
+	</Galaxias>
+
+	<Planetas>
+		<Planeta id="p1" nombre="Tierra" galaxia_ref="g1" numero_de_planeta="3" tiene_Atmosfera_respirable="si" tamano="mediano" esta_Habitado="si">
+			<elementos_principales>
+				<componente tipo="agua" cantidad="71%"/>
+				<componente tipo="tierra" cantidad="29%"/>
+				<componente tipo="vegetacion" cantidad="10%"/>
+			</elementos_principales>
+			<lunas_ref>
+				<luna_ref ref="l1"/>
+			</lunas_ref>
+		</Planeta>
+
+		<Planeta id="p2" nombre="Kepler-62f" galaxia_ref="g2" numero_de_planeta="5" tiene_Atmosfera_respirable="no" tamano="pequeño" esta_Habitado="no">
+			<elementos_principales>
+				<componente tipo="gases" cantidad="80%"/>
+				<componente tipo="tierra" cantidad="20%"/>
+			</elementos_principales>
+			<!-- No lunas conocidas -->
+		</Planeta>
+
+		<Planeta id="p3" nombre="Aurelia" galaxia_ref="g3" numero_de_planeta="1" tiene_Atmosfera_respirable="si" tamano="grande" esta_Habitado="si">
+			<elementos_principales>
+				<componente tipo="vegetacion" cantidad="45%"/>
+				<componente tipo="agua" cantidad="30%"/>
+				<componente tipo="tierra" cantidad="25%"/>
+			</elementos_principales>
+			<lunas_ref>
+				<luna_ref ref="l2"/>
+				<luna_ref ref="l3"/>
+			</lunas_ref>
+		</Planeta>
+	</Planetas>
+
+	<Lunas>
+		<Luna id="l1" numero_de_luna="1" nombre="Luna" planeta_al_que_pertenece="p1"/>
+		<Luna id="l2" numero_de_luna="1" nombre="Saphira" planeta_al_que_pertenece="p3"/>
+		<Luna id="l3" numero_de_luna="2" nombre="Corus" planeta_al_que_pertenece="p3"/>
+	</Lunas>
+</Planetario>
